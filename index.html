@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Passage — Language Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="stamp-toggle" id="themeToggle" title="Toggle dark mode" role="button" tabindex="0" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 40 40" width="34" height="34">
+      <circle cx="20" cy="20" r="18" />
+      <path id="stampIcon" d="M20 11 L20 29 M11 20 L29 20" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <header class="masthead">
+    <p class="eyebrow">CodeAlpha · AI Internship · Project 01</p>
+    <h1 class="wordmark">Passage</h1>
+    <p class="tagline">A boarding pass for your words — hand them over in one language, collect them in another.</p>
+  </header>
+
+  <main class="ticket" id="ticket">
+
+    <section class="stub stub-from">
+      <div class="stub-head">
+        <label for="sourceLang" class="stub-label">Departing from</label>
+        <select id="sourceLang" class="lang-select"></select>
+      </div>
+
+      <textarea id="sourceText" class="text-area" placeholder="Type or paste text here…" maxlength="1000"></textarea>
+
+      <div class="stub-foot">
+        <span class="char-count"><span id="charCount">0</span> / 1000</span>
+        <button id="clearBtn" class="text-btn">Clear</button>
+      </div>
+    </section>
+
+    <div class="perforation" aria-hidden="true"></div>
+
+    <button id="swapBtn" class="swap-btn" title="Swap languages" aria-label="Swap languages">
+      <svg viewBox="0 0 24 24" width="20" height="20">
+        <path d="M7 7h11l-3-3M17 17H6l3 3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+
+    <div class="perforation" aria-hidden="true"></div>
+
+    <section class="stub stub-to">
+      <div class="stub-head">
+        <label for="targetLang" class="stub-label">Arriving in</label>
+        <select id="targetLang" class="lang-select"></select>
+      </div>
+
+      <div class="output-wrap">
+        <p id="outputText" class="output-text" aria-live="polite">Your translation will land here.</p>
+        <div id="loader" class="loader hidden">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="stub-foot">
+        <span class="gate-code" id="gateCode">GATE — · —</span>
+        <button id="copyBtn" class="text-btn">Copy</button>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="translateBtn" class="translate-btn">
+    Translate <span class="btn-arrow">→</span>
+  </button>
+
+  <p id="errorMsg" class="error-msg hidden"></p>
+
+  <footer class="footer">
+    Built by Isaiah for the CodeAlpha AI Internship · Powered by the MyMemory Translation API
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
